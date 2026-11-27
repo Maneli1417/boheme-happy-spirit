@@ -3,63 +3,134 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f1eb">
-<title>Bohême Happy Spirit | Moda y ofertas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohême Happy Spirit | Ofertas</title>
+<meta name="description" content="Moda femenina de las tallas 42 a 62 en San Juan del Puerto, Huelva. Descubre nuestras ofertas.">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#faf6f1;color:#453b36;font-family:Arial,sans-serif}
-header{text-align:center;padding:35px 18px 28px;background:#eee2d8}
-.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:2px;color:#74594e}
-.subtitle{font-size:12px;letter-spacing:3px;margin-top:9px;color:#806c61}
-header p{font-size:14px;line-height:1.6;margin:20px auto 0;max-width:340px}
-main{max-width:650px;margin:auto;padding:25px 18px}
-h2{text-align:center;font-family:Georgia,serif;font-size:25px;font-weight:normal;color:#74594e}
-.intro{text-align:center;font-size:14px;line-height:1.6}
-.offers{margin:25px 0;background:white;border-radius:14px;padding:25px 18px;text-align:center;box-shadow:0 3px 14px #0000000a}
-.offers h3{font-family:Georgia,serif;font-size:22px;font-weight:normal;color:#85695b}
-.offers p{font-size:14px;line-height:1.6}
-.contact{background:#eee2d8;border-radius:14px;padding:23px 18px;text-align:center;margin-top:28px}
-.contact p{font-size:14px;line-height:1.8}
-a.button{display:inline-block;background:#806457;color:white;text-decoration:none;padding:13px 22px;border-radius:25px;margin:10px 4px;font-size:14px}
-a.social{color:#74594e;text-decoration:none;font-weight:bold}
-footer{text-align:center;padding:22px 12px;font-size:12px;color:#88786e}
+body{margin:0;font-family:Arial,sans-serif;background:#faf7f3;color:#332c29}
+header{text-align:center;background:#fff;padding:30px 16px}
+h1{font-family:Georgia,serif;font-size:32px;margin:5px 0;color:#754d51}
+.subtitulo{letter-spacing:3px;font-size:12px;color:#987b75}
+.hero{text-align:center;padding:35px 20px;background:#eee3df}
+.hero h2{font-family:Georgia,serif;font-size:27px;font-weight:normal}
+.hero p{line-height:1.6}
+main{max-width:900px;margin:auto;padding:25px 16px}
+h2.seccion{text-align:center;font-family:Georgia,serif;font-size:25px}
+.ofertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tarjeta{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #00000012}
+.tarjeta img{width:100%;height:250px;object-fit:cover}
+.contenido{padding:16px}
+.contenido h3{margin:0 0 10px;color:#754d51}
+.precio{font-weight:bold;font-size:20px;color:#a15d53}
+.vacio{text-align:center;padding:25px;background:white;border-radius:12px;line-height:1.6}
+.boton{display:inline-block;background:#754d51;color:white;padding:13px 20px;border-radius:25px;text-decoration:none;margin-top:12px}
+.contacto{text-align:center;background:#eee3df;padding:30px 18px;margin-top:25px}
+footer{text-align:center;padding:25px;font-size:13px;line-height:1.8}
+a{color:#754d51}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="brand">Bohême Happy Spirit</div>
-<div class="subtitle">MODA · ESTILO · PERSONALIDAD</div>
-<p>Moda para sentirte bien, verte estupenda y disfrutar de cada momento.</p>
+<div class="subtitulo">MODA FEMENINA</div>
+<h1>Bohême Happy Spirit</h1>
+<div class="subtitulo">ESTILO · PERSONALIDAD · BIENESTAR</div>
 </header>
 
-<main>
-<h2>Bienvenida a nuestra tienda</h2>
-<p class="intro">Descubre nuestras novedades, promociones y prendas especiales. Moda femenina en tallas 42 a 62, para el día a día y para tus ocasiones más especiales.</p>
-
-<section class="offers">
-<h3>✨ Nuestras ofertas</h3>
-<p>Estamos preparando nuestras próximas promociones.</p>
-<p>¡Vuelve pronto para descubrirlas!</p>
+<section class="hero">
+<h2>Viste como te sientes</h2>
+<p>Moda femenina en tallas 42 a 62.<br>
+Prendas para tu día a día y para tus ocasiones especiales.</p>
+<a class="boton" href="#ofertas">Ver nuestras ofertas</a>
 </section>
 
-<section class="contact">
-<h2>¿Hablamos?</h2>
-<p>¿Quieres consultar una prenda, conocer nuestras novedades o preguntarnos por una oferta?</p>
-<a class="button" href="https://wa.me/34692868650?text=Hola%2C%20Boh%C3%AAme.%20Quiero%20informaci%C3%B3n%20sobre%20vuestras%20novedades." target="_blank">Contactar por WhatsApp</a>
-<p><strong>Visítanos</strong><br>
-Calle Nogales, 3<br>
-San Juan del Puerto, Huelva<br>
-21610 · España</p>
-<p>Teléfono: 692 86 86 50</p>
-<p><a class="social" href="https://www.instagram.com/bohemehappy/" target="_blank">Instagram</a></p>
-<p><a class="social" href="https://www.facebook.com/" target="_blank">Facebook</a></p>
-</section>
+<main id="ofertas">
+<h2 class="seccion">Nuestras ofertas</h2>
+<div id="lista" class="ofertas">
+<div class="vacio">Estamos preparando nuestras ofertas.<br>¡Muy pronto tendrás novedades!</div>
+</div>
 </main>
 
+<section class="contacto">
+<h2>¿Te interesa alguna prenda?</h2>
+<p>Consúltanos por WhatsApp. ¡Estaremos encantadas de atenderte!</p>
+<a class="boton" href="https://wa.me/34692868650?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20vuestras%20ofertas" target="_blank">Contactar por WhatsApp</a>
+</section>
+
 <footer>
-Bohême Happy Spirit · Moda femenina tallas 42–62
+<strong>Bohême Happy Spirit</strong><br>
+Calle Nogales, 3<br>
+San Juan del Puerto, Huelva · 21610<br>
+Teléfono: 692 86 86 50<br>
+<a href="https://www.instagram.com/bohemehappy/" target="_blank">Instagram</a>
 </footer>
+
+<script>
+const SUPABASE_URL = "https://lfifqwmavkzguknldnre.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "AQUI_PEGAREMOS_LA_CLAVE_PUBLICABLE";
+
+const lista = document.getElementById("lista");
+
+async function cargarOfertas(){
+  try {
+    if(SUPABASE_PUBLISHABLE_KEY === "sb_publishable_lz8fZtuuTgUM64JeMKQrxg_G2Wv0Odb"){
+      lista.innerHTML = '<div class="vacio">Estamos preparando nuestras ofertas. ¡Muy pronto tendrás novedades!</div>';
+      return;
+    }
+
+    const cliente = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const {data, error} = await cliente
+      .from("offers")
+      .select("id,title,description,price,image_url")
+      .eq("active", true)
+      .order("created_at", {ascending:false});
+
+    if(error) throw error;
+
+    if(!data || data.length === 0){
+      lista.innerHTML = '<div class="vacio">En este momento no tenemos ofertas publicadas. ¡Vuelve pronto!</div>';
+      return;
+    }
+
+    lista.innerHTML = data.map(oferta => `
+      <article class="tarjeta">
+        ${oferta.image_url ? `<img src="${escapeHTML(oferta.image_url)}" alt="${escapeHTML(oferta.title)}" loading="lazy">` : ""}
+        <div class="contenido">
+          <h3>${escapeHTML(oferta.title)}</h3>
+          <p>${escapeHTML(oferta.description || "")}</p>
+          ${oferta.price ? `<div class="precio">${escapeHTML(oferta.price)}</div>` : ""}
+          <a class="boton" href="https://wa.me/34692868650?text=${encodeURIComponent("Hola, estoy interesada en: " + oferta.title)}" target="_blank">Consultar por WhatsApp</a>
+        </div>
+      </article>
+    `).join("");
+
+  } catch(error) {
+    console.error(error);
+    lista.innerHTML = '<div class="vacio">No se han podido cargar las ofertas. Inténtalo de nuevo más tarde.</div>';
+  }
+}
+
+function escapeHTML(valor){
+  return String(valor).replace(/[&<>"']/g, caracter => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[caracter]);
+}
+
+cargarOfertas();
+</script>
+
 </body>
 </html>
-
