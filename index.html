@@ -5,132 +5,252 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bohême Happy Spirit | Ofertas</title>
-<meta name="description" content="Moda femenina de las tallas 42 a 62 en San Juan del Puerto, Huelva. Descubre nuestras ofertas.">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#faf7f3;color:#332c29}
-header{text-align:center;background:#fff;padding:30px 16px}
-h1{font-family:Georgia,serif;font-size:32px;margin:5px 0;color:#754d51}
-.subtitulo{letter-spacing:3px;font-size:12px;color:#987b75}
-.hero{text-align:center;padding:35px 20px;background:#eee3df}
-.hero h2{font-family:Georgia,serif;font-size:27px;font-weight:normal}
-.hero p{line-height:1.6}
-main{max-width:900px;margin:auto;padding:25px 16px}
-h2.seccion{text-align:center;font-family:Georgia,serif;font-size:25px}
-.ofertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.tarjeta{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #00000012}
-.tarjeta img{width:100%;height:250px;object-fit:cover}
-.contenido{padding:16px}
-.contenido h3{margin:0 0 10px;color:#754d51}
-.precio{font-weight:bold;font-size:20px;color:#a15d53}
-.vacio{text-align:center;padding:25px;background:white;border-radius:12px;line-height:1.6}
-.boton{display:inline-block;background:#754d51;color:white;padding:13px 20px;border-radius:25px;text-decoration:none;margin-top:12px}
-.contacto{text-align:center;background:#eee3df;padding:30px 18px;margin-top:25px}
-footer{text-align:center;padding:25px;font-size:13px;line-height:1.8}
-a{color:#754d51}
+body{margin:0;background:#faf7f4;color:#40352f;font-family:Arial,sans-serif}
+header{text-align:center;background:#e9ded6;padding:32px 16px}
+h1{font-family:Georgia,serif;font-size:32px;margin:5px}
+header p{margin:10px 0}
+main{max-width:850px;margin:auto;padding:20px}
+h2{text-align:center;font-family:Georgia,serif}
+.intro{text-align:center;line-height:1.6}
+#offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.offer{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 9px #0001}
+.offer img{width:100%;height:220px;object-fit:cover}
+.offer .inside{padding:15px}
+.price{font-weight:bold;font-size:20px}
+button{border:0;border-radius:7px;padding:12px 16px;background:#765b4c;color:white;font-size:15px;cursor:pointer;margin:4px}
+button.secondary{background:#a18b7c}
+input,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-radius:6px;font-size:16px}
+label{font-weight:bold}
+.panel{background:white;padding:18px;border-radius:12px;margin-top:30px}
+.hidden{display:none!important}
+footer{text-align:center;background:#e9ded6;padding:25px;line-height:1.8;margin-top:30px}
+a{color:#765b4c}
+#qr{text-align:center;margin:20px auto}
+#qr img{margin:auto}
+.small{font-size:13px;color:#6b625d}
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="subtitulo">MODA FEMENINA</div>
 <h1>Bohême Happy Spirit</h1>
-<div class="subtitulo">ESTILO · PERSONALIDAD · BIENESTAR</div>
+<p>Moda femenina · Tallas 42 a 62</p>
+<p>Ropa casual y para tus ocasiones especiales</p>
 </header>
 
-<section class="hero">
-<h2>Viste como te sientes</h2>
-<p>Moda femenina en tallas 42 a 62.<br>
-Prendas para tu día a día y para tus ocasiones especiales.</p>
-<a class="boton" href="#ofertas">Ver nuestras ofertas</a>
-</section>
+<main>
+<p class="intro">Descubre nuestras novedades y ofertas. ¡No te quedes sin tu prenda favorita!</p>
 
-<main id="ofertas">
-<h2 class="seccion">Nuestras ofertas</h2>
-<div id="lista" class="ofertas">
-<div class="vacio">Estamos preparando nuestras ofertas.<br>¡Muy pronto tendrás novedades!</div>
+<h2>✨ Nuestras ofertas ✨</h2>
+<div id="offers">Cargando ofertas...</div>
+
+<section class="panel">
+<h2>Comparte nuestra tienda</h2>
+<p class="intro">Escanea el código QR y descubre nuestras ofertas.</p>
+<div id="qr"></div>
+<div style="text-align:center">
+<button onclick="window.print()">Imprimir código QR</button>
 </div>
-</main>
-
-<section class="contacto">
-<h2>¿Te interesa alguna prenda?</h2>
-<p>Consúltanos por WhatsApp. ¡Estaremos encantadas de atenderte!</p>
-<a class="boton" href="https://wa.me/34692868650?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20vuestras%20ofertas" target="_blank">Contactar por WhatsApp</a>
 </section>
+
+<section class="panel">
+<h2>Acceso de la tienda</h2>
+<div id="loginBox">
+<p class="small">Acceso exclusivo para la propietaria.</p>
+<label>Correo electrónico</label>
+<input id="email" type="email" value="bohemehappyspirit@gmail.com">
+<label>Contraseña</label>
+<input id="password" type="password" autocomplete="current-password">
+<button onclick="login()">Entrar</button>
+<p id="loginMessage" class="small"></p>
+</div>
+
+<div id="adminBox" class="hidden">
+<h2>Gestionar ofertas</h2>
+<p>Desde aquí puedes publicar y administrar las ofertas de la tienda.</p>
+<form id="offerForm">
+<input type="hidden" id="offerId">
+<label>Nombre de la oferta</label>
+<input id="title" required maxlength="100">
+<label>Descripción</label>
+<textarea id="description" rows="3"></textarea>
+<label>Precio (por ejemplo, 19,95 €)</label>
+<input id="price" maxlength="30">
+<label>Fotografía</label>
+<input id="photo" type="file" accept="image/*">
+<label><input id="active" type="checkbox" checked style="width:auto"> Oferta visible al público</label>
+<button type="submit">Guardar oferta</button>
+<button type="button" class="secondary" onclick="resetForm()">Cancelar</button>
+</form>
+<h3>Ofertas publicadas</h3>
+<div id="adminOffers"></div>
+<button class="secondary" onclick="logout()">Cerrar sesión</button>
+</div>
+</section>
+</main>
 
 <footer>
 <strong>Bohême Happy Spirit</strong><br>
 Calle Nogales, 3<br>
-San Juan del Puerto, Huelva · 21610<br>
-Teléfono: 692 86 86 50<br>
-<a href="https://www.instagram.com/bohemehappy/" target="_blank">Instagram</a>
+San Juan del Puerto, Huelva<br>
+Teléfono: <a href="tel:692868650">692 86 86 50</a><br>
+Instagram: <a href="https://www.instagram.com/bohemehappy/" target="_blank">@bohemehappy</a><br>
+Facebook: Bohême Happy Spirit
 </footer>
 
 <script>
 const SUPABASE_URL = "https://lfifqwmavkzguknldnre.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "3c9f543d-ca0c-4566-82b6-c544597937b8";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_lz8fZtuuTgUM64JeMKQrxg_G2Wv0Odb";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const lista = document.getElementById("lista");
+const $ = id => document.getElementById(id);
+let currentUser = null;
 
-async function cargarOfertas(){
-  try {
-    if(SUPABASE_PUBLISHABLE_KEY === "sb_publishable_lz8fZtuuTgUM64JeMKQrxg_G2Wv0Odb"){
-      lista.innerHTML = '<div class="vacio">Estamos preparando nuestras ofertas. ¡Muy pronto tendrás novedades!</div>';
-      return;
-    }
+function safe(value){
+  return String(value || "").replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
-    const cliente = supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+function shareOffer(title, description, price){
+  const message = `¡Mira esta oferta de Bohême Happy Spirit! ${title}. ${description || ""} ${price || ""} https://maneli1417.github.io/boheme-happy-spirit/`;
+  window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
+}
 
-    const {data, error} = await cliente
-      .from("offers")
-      .select("id,title,description,price,image_url")
-      .eq("active", true)
-      .order("created_at", {ascending:false});
+async function loadOffers(){
+  const {data,error} = await db.from("offers").select("*")
+    .eq("active",true).order("created_at",{ascending:false});
+  if(error){ $("offers").textContent="No se han podido cargar las ofertas."; return; }
+  if(!data || !data.length){ $("offers").textContent="Estamos preparando nuestras ofertas. ¡Muy pronto tendrás novedades!"; return; }
+  $("offers").innerHTML = data.map(o => `
+    <article class="offer">
+      ${o.image_url ? `<img src="${safe(o.image_url)}" alt="${safe(o.title)}">` : ""}
+      <div class="inside">
+        <h3>${safe(o.title)}</h3>
+        <p>${safe(o.description)}</p>
+        <p class="price">${safe(o.price)}</p>
+        <button onclick='shareOffer(${JSON.stringify(o.title)},${JSON.stringify(o.description || "")},${JSON.stringify(o.price || "")})'>Compartir por WhatsApp</button>
+      </div>
+    </article>`).join("");
+}
 
-    if(error) throw error;
-
-    if(!data || data.length === 0){
-      lista.innerHTML = '<div class="vacio">En este momento no tenemos ofertas publicadas. ¡Vuelve pronto!</div>';
-      return;
-    }
-
-    lista.innerHTML = data.map(oferta => `
-      <article class="tarjeta">
-        ${oferta.image_url ? `<img src="${escapeHTML(oferta.image_url)}" alt="${escapeHTML(oferta.title)}" loading="lazy">` : ""}
-        <div class="contenido">
-          <h3>${escapeHTML(oferta.title)}</h3>
-          <p>${escapeHTML(oferta.description || "")}</p>
-          ${oferta.price ? `<div class="precio">${escapeHTML(oferta.price)}</div>` : ""}
-          <a class="boton" href="https://wa.me/34692868650?text=${encodeURIComponent("Hola, estoy interesada en: " + oferta.title)}" target="_blank">Consultar por WhatsApp</a>
-        </div>
-      </article>
-    `).join("");
-
-  } catch(error) {
-    console.error(error);
-    lista.innerHTML = '<div class="vacio">No se han podido cargar las ofertas. Inténtalo de nuevo más tarde.</div>';
+async function checkAdmin(){
+  const {data:{session}} = await db.auth.getSession();
+  if(!session){ showLogin(); return; }
+  const {data,error} = await db.from("admin_users").select("user_id")
+    .eq("user_id",session.user.id).maybeSingle();
+  if(error || !data){
+    await db.auth.signOut();
+    showLogin();
+    $("loginMessage").textContent="Esta cuenta no tiene permisos de administración.";
+    return;
   }
+  currentUser=session.user;
+  $("loginBox").classList.add("hidden");
+  $("adminBox").classList.remove("hidden");
+  loadAdminOffers();
 }
 
-function escapeHTML(valor){
-  return String(valor).replace(/[&<>"']/g, caracter => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[caracter]);
+function showLogin(){
+  currentUser=null;
+  $("loginBox").classList.remove("hidden");
+  $("adminBox").classList.add("hidden");
 }
 
-cargarOfertas();
+async function login(){
+  $("loginMessage").textContent="Comprobando acceso...";
+  const {error}=await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if(error){ $("loginMessage").textContent="No se ha podido iniciar sesión. Comprueba el correo y la contraseña."; return; }
+  $("password").value="";
+  await checkAdmin();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  showLogin();
+}
+
+async function loadAdminOffers(){
+  const {data,error}=await db.from("offers").select("*").order("created_at",{ascending:false});
+  if(error){ $("adminOffers").textContent="Error al cargar las ofertas."; return; }
+  $("adminOffers").innerHTML=(data || []).map(o=>`
+    <div class="offer" style="padding:12px;margin:10px 0">
+      <strong>${safe(o.title)}</strong> — ${o.active ? "Visible" : "Oculta"}
+      <br>
+      <button onclick="editOffer(${o.id})">Editar</button>
+      <button class="secondary" onclick="deleteOffer(${o.id})">Eliminar</button>
+    </div>`).join("") || "Todavía no hay ofertas.";
+}
+
+async function editOffer(id){
+  const {data,error}=await db.from("offers").select("*").eq("id",id).single();
+  if(error || !data)return;
+  $("offerId").value=data.id;
+  $("title").value=data.title || "";
+  $("description").value=data.description || "";
+  $("price").value=data.price || "";
+  $("active").checked=data.active;
+  $("photo").value="";
+  window.scrollTo({top:$("offerForm").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"});
+}
+
+function resetForm(){
+  $("offerForm").reset();
+  $("offerId").value="";
+  $("active").checked=true;
+}
+
+$("offerForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!currentUser)return;
+  const id=$("offerId").value;
+  let imageUrl=null;
+  const file=$("photo").files[0];
+  if(file){
+    if(!file.type.startsWith("image/")){alert("Selecciona una fotografía.");return;}
+    const path=`${currentUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+    const {error:uploadError}=await db.storage.from("ofertas").upload(path,file);
+    if(uploadError){alert("No se pudo subir la fotografía: "+uploadError.message);return;}
+    imageUrl=db.storage.from("ofertas").getPublicUrl(path).data.publicUrl;
+  }
+  const record={
+    title:$("title").value.trim(),
+    description:$("description").value.trim(),
+    price:$("price").value.trim(),
+    active:$("active").checked
+  };
+  if(imageUrl)record.image_url=imageUrl;
+  let result;
+  if(id) result=await db.from("offers").update(record).eq("id",id);
+  else result=await db.from("offers").insert(record);
+  if(result.error){alert("No se pudo guardar: "+result.error.message);return;}
+  resetForm();
+  await loadOffers();
+  await loadAdminOffers();
+  alert("Oferta guardada correctamente.");
+});
+
+async function deleteOffer(id){
+  if(!confirm("¿Seguro que quieres eliminar esta oferta?"))return;
+  const {error}=await db.from("offers").delete().eq("id",id);
+  if(error){alert("No se pudo eliminar: "+error.message);return;}
+  await loadOffers();
+  await loadAdminOffers();
+}
+
+new QRCode($("qr"),{
+  text:"https://maneli1417.github.io/boheme-happy-spirit/",
+  width:180,height:180
+});
+
+loadOffers();
+checkAdmin();
 </script>
-
 </body>
 </html>
