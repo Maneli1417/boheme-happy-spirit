@@ -123,7 +123,7 @@ function shareOffer(title, description, price){
 async function loadOffers(){
   const {data,error} = await db.from("offers").select("*")
     .eq("active",true).order("created_at",{ascending:false});
-  if(error){ $("offers").textContent="No se han podido cargar las ofertas."; return; }
+  if(error){ $("offers").textContent="Error de conexión: "+error.message; return; }
   if(!data || !data.length){ $("offers").textContent="Estamos preparando nuestras ofertas. ¡Muy pronto tendrás novedades!"; return; }
   $("offers").innerHTML = data.map(o => `
     <article class="offer">
